@@ -1,0 +1,214 @@
+<Application xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="AdoClipper.App.App"
+             RequestedThemeVariant="Dark">
+  <Application.Resources>
+    <ResourceDictionary>
+      <FontFamily x:Key="AppFont">avares://AdoClipper/Assets/Fonts#Quicksand</FontFamily>
+      <FontFamily x:Key="TitleFont">avares://AdoClipper/Assets/Fonts#Baloo 2</FontFamily>
+    </ResourceDictionary>
+  </Application.Resources>
+  <Application.Styles>
+    <FluentTheme />
+    <Style Selector="Window">
+      <Setter Property="Background" Value="{DynamicResource BgBrush}" />
+      <Setter Property="Foreground" Value="{DynamicResource TextBrush}" />
+      <Setter Property="FontFamily" Value="{StaticResource AppFont}" />
+      <Setter Property="FontSize" Value="14" />
+    </Style>
+    <Style Selector="TextBlock">
+      <Setter Property="Foreground" Value="{DynamicResource TextBrush}" />
+      <Setter Property="FontFamily" Value="{StaticResource AppFont}" />
+      <Setter Property="FontSize" Value="14" />
+      <Setter Property="TextWrapping" Value="Wrap" />
+    </Style>
+    <Style Selector="TextBlock.h1">
+      <Setter Property="FontFamily" Value="{StaticResource TitleFont}" />
+      <Setter Property="FontSize" Value="30" />
+      <Setter Property="FontWeight" Value="ExtraBold" />
+    </Style>
+    <Style Selector="TextBlock.h2">
+      <Setter Property="FontFamily" Value="{StaticResource TitleFont}" />
+      <Setter Property="FontSize" Value="21" />
+      <Setter Property="FontWeight" Value="Bold" />
+    </Style>
+    <Style Selector="TextBlock.h3">
+      <Setter Property="FontSize" Value="16" />
+      <Setter Property="FontWeight" Value="Bold" />
+    </Style>
+    <Style Selector="TextBlock.muted">
+      <Setter Property="Foreground" Value="{DynamicResource MutedBrush}" />
+      <Setter Property="FontSize" Value="13" />
+    </Style>
+    <Style Selector="TextBlock.small">
+      <Setter Property="FontSize" Value="12" />
+    </Style>
+    <Style Selector="TextBlock.pink"><Setter Property="Foreground" Value="{DynamicResource PinkBrush}" /></Style>
+    <Style Selector="TextBlock.mint"><Setter Property="Foreground" Value="{DynamicResource MintBrush}" /></Style>
+    <Style Selector="TextBlock.sky"><Setter Property="Foreground" Value="{DynamicResource SkyBrush}" /></Style>
+    <Style Selector="TextBlock.butter"><Setter Property="Foreground" Value="{DynamicResource ButterBrush}" /></Style>
+    <Style Selector="TextBlock.coral"><Setter Property="Foreground" Value="{DynamicResource CoralBrush}" /></Style>
+    <Style Selector="TextBlock.lavender"><Setter Property="Foreground" Value="{DynamicResource LavenderBrush}" /></Style>
+    <Style Selector="TextBlock.center"><Setter Property="TextAlignment" Value="Center" /></Style>
+    <Style Selector="TextBlock.strong"><Setter Property="FontWeight" Value="Bold" /></Style>
+
+    <Style Selector="Border.card">
+      <Setter Property="Background" Value="{DynamicResource PanelBrush}" />
+      <Setter Property="CornerRadius" Value="22" />
+      <Setter Property="Padding" Value="20" />
+      <Setter Property="BoxShadow" Value="0 8 24 0 #33000000" />
+    </Style>
+    <Style Selector="Border.card2">
+      <Setter Property="Background" Value="{DynamicResource Panel2Brush}" />
+      <Setter Property="CornerRadius" Value="16" />
+      <Setter Property="Padding" Value="14" />
+    </Style>
+    <Style Selector="Border.sidebar">
+      <Setter Property="Background" Value="{DynamicResource PanelBrush}" />
+      <Setter Property="CornerRadius" Value="0,26,26,0" />
+    </Style>
+    <Style Selector="Border.pill">
+      <Setter Property="CornerRadius" Value="999" />
+    </Style>
+    <Style Selector="Border.toast">
+      <Setter Property="Background" Value="{DynamicResource Panel2Brush}" />
+      <Setter Property="CornerRadius" Value="16" />
+      <Setter Property="Padding" Value="16,10" />
+      <Setter Property="BoxShadow" Value="0 6 20 0 #55000000" />
+      <Setter Property="BorderBrush" Value="{DynamicResource PinkBrush}" />
+      <Setter Property="BorderThickness" Value="1.5" />
+    </Style>
+
+    <!-- Buttons: soft squish on press, gentle lift on hover -->
+    <Style Selector="Button">
+      <Setter Property="FontFamily" Value="{StaticResource AppFont}" />
+      <Setter Property="FontWeight" Value="Bold" />
+      <Setter Property="FontSize" Value="14" />
+      <Setter Property="CornerRadius" Value="999" />
+      <Setter Property="Padding" Value="20,10" />
+      <Setter Property="Background" Value="{DynamicResource Panel2Brush}" />
+      <Setter Property="Foreground" Value="{DynamicResource TextBrush}" />
+      <Setter Property="BorderThickness" Value="0" />
+      <Setter Property="Cursor" Value="Hand" />
+      <Setter Property="RenderTransformOrigin" Value="50%,50%" />
+      <Setter Property="Transitions">
+        <Transitions>
+          <TransformOperationsTransition Property="RenderTransform" Duration="0:0:0.16" Easing="CubicEaseOut" />
+          <BrushTransition Property="Background" Duration="0:0:0.16" />
+        </Transitions>
+      </Setter>
+    </Style>
+    <Style Selector="Button:pointerover /template/ ContentPresenter">
+      <Setter Property="Background" Value="{DynamicResource Panel2Brush}" />
+      <Setter Property="TextBlock.Foreground" Value="{DynamicResource TextBrush}" />
+    </Style>
+    <Style Selector="Button:pressed /template/ ContentPresenter">
+      <Setter Property="Background" Value="{DynamicResource Panel2Brush}" />
+    </Style>
+    <Style Selector="Button:pointerover"><Setter Property="RenderTransform" Value="translateY(-2px)" /></Style>
+    <Style Selector="Button:pressed"><Setter Property="RenderTransform" Value="scale(0.95)" /></Style>
+
+    <Style Selector="Button.primary">
+      <Setter Property="Background" Value="{DynamicResource PinkBrush}" />
+      <Setter Property="Foreground" Value="{DynamicResource OnAccentBrush}" />
+      <Setter Property="FontSize" Value="16" />
+      <Setter Property="Padding" Value="28,14" />
+    </Style>
+    <Style Selector="Button.primary /template/ ContentPresenter">
+      <Setter Property="Background" Value="{DynamicResource PinkBrush}" />
+    </Style>
+    <Style Selector="Button.primary:pointerover /template/ ContentPresenter">
+      <Setter Property="Background" Value="{DynamicResource PinkHoverBrush}" />
+    </Style>
+    <Style Selector="Button.primary:pressed /template/ ContentPresenter">
+      <Setter Property="Background" Value="{DynamicResource PinkBrush}" />
+    </Style>
+    <Style Selector="Button.primary:pointerover"><Setter Property="RenderTransform" Value="translateY(-2px)" /></Style>
+    <Style Selector="Button.primary:pressed"><Setter Property="RenderTransform" Value="scale(0.95)" /></Style>
+
+    <Style Selector="Button.cyan">
+      <Setter Property="Background" Value="{DynamicResource CyanBrush}" />
+      <Setter Property="Foreground" Value="{DynamicResource OnAccentBrush}" />
+      <Setter Property="FontSize" Value="16" />
+      <Setter Property="Padding" Value="28,14" />
+    </Style>
+    <Style Selector="Button.cyan /template/ ContentPresenter"><Setter Property="Background" Value="{DynamicResource CyanBrush}" /></Style>
+    <Style Selector="Button.cyan:pointerover /template/ ContentPresenter"><Setter Property="Background" Value="{DynamicResource CyanHoverBrush}" /></Style>
+    <Style Selector="Button.cyan:pointerover"><Setter Property="RenderTransform" Value="translateY(-2px)" /></Style>
+    <Style Selector="Button.cyan:pressed"><Setter Property="RenderTransform" Value="scale(0.95)" /></Style>
+
+    <Style Selector="Button.ghost">
+      <Setter Property="Background" Value="Transparent" />
+      <Setter Property="Foreground" Value="{DynamicResource TextBrush}" />
+      <Setter Property="Padding" Value="14,8" />
+    </Style>
+    <Style Selector="Button.ghost /template/ ContentPresenter"><Setter Property="Background" Value="Transparent" /></Style>
+    <Style Selector="Button.ghost:pointerover /template/ ContentPresenter"><Setter Property="Background" Value="{DynamicResource Panel2Brush}" /></Style>
+    <Style Selector="Button.ghost:pressed /template/ ContentPresenter"><Setter Property="Background" Value="{DynamicResource Panel2Brush}" /></Style>
+
+    <Style Selector="Button.nav">
+      <Setter Property="Background" Value="Transparent" />
+      <Setter Property="Foreground" Value="{DynamicResource MutedBrush}" />
+      <Setter Property="HorizontalAlignment" Value="Stretch" />
+      <Setter Property="HorizontalContentAlignment" Value="Left" />
+      <Setter Property="Padding" Value="14,10" />
+      <Setter Property="Margin" Value="10,3" />
+      <Setter Property="CornerRadius" Value="14" />
+      <Setter Property="FontSize" Value="15" />
+    </Style>
+    <Style Selector="Button.nav /template/ ContentPresenter"><Setter Property="Background" Value="Transparent" /></Style>
+    <Style Selector="Button.nav:pointerover /template/ ContentPresenter"><Setter Property="Background" Value="{DynamicResource Panel2Brush}" /></Style>
+    <Style Selector="Button.nav:pointerover"><Setter Property="RenderTransform" Value="translateX(3px)" /></Style>
+    <Style Selector="Button.nav.active">
+      <Setter Property="Background" Value="{DynamicResource Panel2Brush}" />
+      <Setter Property="Foreground" Value="{DynamicResource TextBrush}" />
+    </Style>
+    <Style Selector="Button.nav.active /template/ ContentPresenter"><Setter Property="Background" Value="{DynamicResource Panel2Brush}" /></Style>
+
+    <Style Selector="Button.danger">
+      <Setter Property="Background" Value="{DynamicResource CoralBrush}" />
+      <Setter Property="Foreground" Value="{DynamicResource OnAccentBrush}" />
+    </Style>
+    <Style Selector="Button.danger /template/ ContentPresenter"><Setter Property="Background" Value="{DynamicResource CoralBrush}" /></Style>
+    <Style Selector="Button.small">
+      <Setter Property="Padding" Value="12,6" />
+      <Setter Property="FontSize" Value="12" />
+    </Style>
+
+    <Style Selector="TextBox">
+      <Setter Property="CornerRadius" Value="14" />
+      <Setter Property="Background" Value="{DynamicResource Panel2Brush}" />
+      <Setter Property="Foreground" Value="{DynamicResource TextBrush}" />
+      <Setter Property="CaretBrush" Value="{DynamicResource PinkBrush}" />
+      <Setter Property="FontFamily" Value="{StaticResource AppFont}" />
+      <Setter Property="Padding" Value="12,8" />
+      <Setter Property="BorderBrush" Value="{DynamicResource Panel2Brush}" />
+      <Setter Property="SelectionBrush" Value="{DynamicResource LavenderBrush}" />
+    </Style>
+    <Style Selector="ComboBox">
+      <Setter Property="CornerRadius" Value="14" />
+      <Setter Property="Background" Value="{DynamicResource Panel2Brush}" />
+      <Setter Property="Foreground" Value="{DynamicResource TextBrush}" />
+      <Setter Property="FontFamily" Value="{StaticResource AppFont}" />
+      <Setter Property="Padding" Value="12,6" />
+    </Style>
+    <Style Selector="CheckBox">
+      <Setter Property="Foreground" Value="{DynamicResource TextBrush}" />
+      <Setter Property="FontFamily" Value="{StaticResource AppFont}" />
+    </Style>
+    <Style Selector="Slider">
+      <Setter Property="Foreground" Value="{DynamicResource PinkBrush}" />
+      <Setter Property="Background" Value="{DynamicResource Panel2Brush}" />
+    </Style>
+    <Style Selector="ToolTip">
+      <Setter Property="Background" Value="{DynamicResource Panel2Brush}" />
+      <Setter Property="Foreground" Value="{DynamicResource TextBrush}" />
+      <Setter Property="FontFamily" Value="{StaticResource AppFont}" />
+      <Setter Property="CornerRadius" Value="10" />
+      <Setter Property="FontSize" Value="12" />
+    </Style>
+    <Style Selector="ScrollViewer">
+      <Setter Property="Background" Value="Transparent" />
+    </Style>
+  </Application.Styles>
+</Application>

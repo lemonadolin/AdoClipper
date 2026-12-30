@@ -44,7 +44,7 @@ Last updated: 2026-12-30 (sandbox: Linux, no root, no real Windows PC).
 - FFmpeg work folders go under the app data folder (`WorkDirs`), not the system temp folder (FFmpeg could not reach the Windows temp path under Wine).
 - Library probes files that have no sidecar (moved-in clips) on a worker thread, so their length shows up.
 - Checkboxes that had no working code behind them were **removed**: tray icon / close to tray / start minimized / start with Windows / pause on battery / block hotkey from game. They were extras, not must-haves.
-- FFmpeg for Windows (gyan.dev 9.1 essentials, GPLv3): `ffmpeg.exe` alone is **110 MB**, too big for a 20 MB ZIP part. It is **not bundled**; the README explains where to put it and the app looks next to the exe, in `tools\ffmpeg\bin`, in `ADOCLIPPER_FFMPEG_DIR` and on `PATH`.
+- FFmpeg for Windows (gyan.dev 9.1 essentials, GPLv3): `ffmpeg.exe` alone is **110 MB**, too big for the old 20 MB ZIP parts, so the first delivery did not include it. After a user report (wizard step 7: "Program not found: ffmpeg.exe"), the limit was already lifted, so FFmpeg 9.1 is now **bundled in the release ZIP** under `ffmpeg/` next to `AdoClipper.exe` (with its licence). It is still not in git. The app looks next to the exe, in `ffmpeg`, `tools`, `tools\ffmpeg`, in `ADOCLIPPER_FFMPEG_DIR` and on `PATH`.
 
 ## Extras — state
 - Done: hotkey rebinding incl. screenshot + mute-mic keys; game profiles (data model + config), save sound + toast, favourites/tags/rename, both-mode buffer during recording, low-impact switch, theme switch, diagnostics export.

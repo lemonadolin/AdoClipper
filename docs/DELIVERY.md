@@ -28,14 +28,14 @@ Checked on 2026-12-30. Workspace total: **84 MB** during the build (one combined
 
 | File | Size (bytes) | What it is |
 |---|---:|---|
-| `AdoClipper-Complete-Windows-x64.zip` | 43,000,863 | **Single combined app ZIP (41.0 MiB).** `AdoClipper.exe` (47,634,288 bytes, self-contained win-x64, .NET 10, Avalonia 11.3.9, no .NET install needed), `README.txt`, `README.md`, `docs/`, `screenshots/`, `src/`, `tests/`, `assets/`. Also uploaded as a GitHub Release asset. |
+| `AdoClipper-Complete-Windows-x64.zip` | 123,870,148 | **Single combined app ZIP (118.1 MiB).** `AdoClipper.exe` (47,634,288 bytes, self-contained win-x64, .NET 10, Avalonia 11.3.9, no .NET install needed), `ffmpeg/` (FFmpeg 9.1 essentials from gyan.dev: `ffmpeg.exe`, `ffprobe.exe`, licence, readme), `README.txt`, `README.md`, `docs/`, `screenshots/`, `src/`, `tests/`, `assets/`. Also uploaded as a GitHub Release asset. |
 | `AdoClipper-Source.zip` | 394,909 | Source-only ZIP from the first delivery (same source, older docs layout). Superseded by the repository and the combined ZIP. |
 
 The workspace limit was lifted, so the app ships as **one ZIP**. The three split parts and `REJOIN.txt` were removed. The ZIP opens as a normal zip; no joining needed.
 
 ## Not in the delivery (on purpose)
 
-- **FFmpeg for Windows**: `ffmpeg.exe` alone is 110,590,976 bytes. Get gyan.dev "release essentials" and copy `ffmpeg.exe` + `ffprobe.exe` into an `ffmpeg` folder next to `AdoClipper.exe` (see README).
+- **FFmpeg for Windows is now inside the release ZIP** (`ffmpeg/ffmpeg.exe` 110,590,976 bytes and `ffmpeg/ffprobe.exe` 110,374,912 bytes, gyan.dev 9.1 essentials, GPLv3, licence and readme included). It is not in git: the repository holds source only and the ZIP adds FFmpeg at release time.
 - **Tools and caches**: .NET SDK, NuGet cache, Wine prefix, Linux FFmpeg test build, test recordings — all outside the workspace.
 - **No secrets** are in any file, commit or ZIP.
 

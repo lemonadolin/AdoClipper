@@ -50,18 +50,16 @@ Get the latest app from the [**Releases**](../../releases/latest) page:
 
 | Asset | What it is |
 |---|---|
-| `AdoClipper-Complete-Windows-x64.zip` | `AdoClipper.exe` (self-contained, no .NET install needed), docs, screenshots and full source |
+| `AdoClipper-Complete-Windows-x64.zip` | `AdoClipper.exe` (self-contained, no .NET install needed), `ffmpeg\` with `ffmpeg.exe` and `ffprobe.exe`, docs, screenshots and full source (about 118 MB) |
 | `Source code (zip)` | The repository at the release tag |
 
 ## Install on Windows
 
-1. Extract `AdoClipper-Complete-Windows-x64.zip` into its own folder, for example `C:\AdoClipper\`.
-2. Get FFmpeg for Windows — the free [gyan.dev "release essentials" build](https://www.gyan.dev/ffmpeg/builds/) works. Copy `ffmpeg.exe` and `ffprobe.exe` into a folder named `ffmpeg` (or `tools\ffmpeg`) next to `AdoClipper.exe`, for example `C:\AdoClipper\ffmpeg\`.
-   AdoClipper also looks next to itself, in `tools`, on `PATH`, and where the `ADOCLIPPER_FFMPEG_DIR` environment variable points.
-3. Start `AdoClipper.exe`. If SmartScreen warns (the exe is not code-signed), choose **More info → Run anyway**.
-4. The welcome wizard walks you through the save folder, save key, clip length, size limit, microphone and an encoder check, then records a test clip. About one minute.
+1. Extract `AdoClipper-Complete-Windows-x64.zip` into its own folder, for example `C:\AdoClipper\`. Keep the `ffmpeg` folder next to `AdoClipper.exe`.
+2. Start `AdoClipper.exe`. If SmartScreen warns (the exe is not code-signed), choose **More info → Run anyway**.
+3. The welcome wizard walks you through the save folder, save key, clip length, size limit, microphone and an encoder check, then records a test clip. About one minute.
 
-FFmpeg is not bundled (each exe is about 110 MB) and is licensed under GPLv3 by its authors.
+FFmpeg 9.1 is included in the ZIP (`ffmpeg\ffmpeg.exe` and `ffmpeg\ffprobe.exe`), so you do not need to download or install anything else. If you already have FFmpeg in another place, AdoClipper also looks next to itself, in `tools` and `tools\ffmpeg`, on `PATH`, and where the `ADOCLIPPER_FFMPEG_DIR` environment variable points.
 
 ## Quick start
 
@@ -162,5 +160,5 @@ If you run it on Windows, [`docs/REAL-PC-CHECKLIST.md`](docs/REAL-PC-CHECKLIST.m
 ## Fonts and licence
 
 - UI fonts: **Quicksand** and **Baloo 2**, both under the SIL Open Font License. Licence texts are in `assets/fonts/`.
-- FFmpeg is a separate program under GPLv3 and is not included in this repository.
+- FFmpeg 9.1 essentials is a separate program under GPLv3. It is included in the release ZIP only (`ffmpeg\`, with its licence and source offer) and is not part of this repository.
 - No open-source licence has been chosen for the AdoClipper source code yet.

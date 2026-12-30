@@ -3,9 +3,8 @@
 Do these in order. Each step says what you should see. Takes about 15 minutes.
 
 ## 0. Prepare
-1. Put `AdoClipper.exe` in its own folder, for example `C:\AdoClipper\`.
-2. Download Windows FFmpeg (gyan.dev "release essentials" build is fine) and copy `ffmpeg.exe` and `ffprobe.exe` to `C:\AdoClipper\tools\ffmpeg\`.
-3. Start `AdoClipper.exe`. Windows SmartScreen may warn because the exe is not signed — choose "More info" → "Run anyway".
+1. Extract the release ZIP into its own folder, for example `C:\AdoClipper\`. It already has `ffmpeg\ffmpeg.exe` and `ffmpeg\ffprobe.exe` next to `AdoClipper.exe`.
+2. Start `AdoClipper.exe`. Windows SmartScreen may warn because the exe is not signed — choose "More info" → "Run anyway".
 
 ## 1. First run
 - The welcome wizard appears. Click through all 9 steps.

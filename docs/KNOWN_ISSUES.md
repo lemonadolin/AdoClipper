@@ -24,6 +24,7 @@ Written honestly. If something is here, it was not proven in this build.
 - **HDR**: no tone-mapping. HDR game video will look washed out or dark in clips.
 - **Per-app audio**, webcam corner, click highlights, tray icon, start with Windows, pause on battery, controller hotkeys, weekly highlights and auto high-plays are **not built**. Nothing in the UI pretends they exist.
 - **Blocking a hotkey from reaching the game** is not offered (polling cannot block keys).
+- **Clip capture can stop by itself on real Windows** (for example in an exclusive-fullscreen game or when the screen resolution or the secured desktop changes). The app restarts capture automatically. If it stops again within 15 s of every start, the app now stops the loop, shows the FFmpeg error line in the toast, and writes it to `%APPDATA%\AdoClipper\logs\adoclipper.log`. Press Start to try again after you close the game or change the capture target (Settings → Capture → One window / Region).
 - **FFmpeg 9.1 is bundled in the release ZIP** (`ffmpeg\` folder next to `AdoClipper.exe`), but not in the git repository. If you build from source, put the free gyan.dev "release essentials" `ffmpeg.exe` and `ffprobe.exe` in an `ffmpeg` or `tools\ffmpeg` folder next to the exe, or set `ADOCLIPPER_FFMPEG_DIR`. Without FFmpeg the app still opens and explains what is missing; capture and saving need it.
 - **Close button quits the app** (no tray).
 

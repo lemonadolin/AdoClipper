@@ -186,7 +186,7 @@ public sealed class SessionController : IAsyncDisposable
         }
         _clipCapture = session;
         _clipStopping = false;
-        session.Exited += OnClipCaptureExited;
+        session.Exited += code => OnClipCaptureExited(session, code);
         ClipState = CaptureState.Buffering;
         Log.Info($"Clip buffer started ({spec.Kind}, {spec.Width}x{spec.Height}@{spec.Fps}, encoder {Encoder.Name}, window {_buffer.WindowSeconds}s).");
         StateChanged?.Invoke();
@@ -194,14 +194,39 @@ public sealed class SessionController : IAsyncDisposable
     }
 
     private int _restarting;
+    private int _quickExits;
+    private const int MaxQuickExits = 3; // stop the auto-restart loop when capture dies right after every start
 
-    private void OnClipCaptureExited(int exitCode)
+    private static string Short(string s)
+    {
+        s = string.Join(" ", s.Split('\n', '\r', StringSplitOptions.RemoveEmptyEntries).Select(x => x.Trim()));
+        return s.Length <= 180 ? s : s[..177] + "...";
+    }
+
+    private void OnClipCaptureExited(FfmpegCaptureSession dead, int exitCode)
     {
         if (_clipStopping) return;
         if (Interlocked.Exchange(ref _restarting, 1) == 1) return;
-        _clipCapture = null;
-        Log.Warn($"Clip capture exited unexpectedly (code {exitCode}). Restarting.");
-        Notice?.Invoke("The capture stopped unexpectedly. AdoClipper is restarting it now.");
+        if (ReferenceEquals(_clipCapture, dead)) _clipCapture = null;
+        try { dead.Dispose(); } catch { }
+        double uptime = (DateTime.UtcNow - dead.StartedUtc).TotalSeconds;
+        var reason = dead.LastError;
+        bool quick = uptime < 15;
+        _quickExits = quick ? _quickExits + 1 : 0;
+        Log.Warn($"Clip capture exited unexpectedly (code {exitCode} after {uptime:0.0} s, quick exit #{_quickExits})." +
+                 (reason.Length > 0 ? $" FFmpeg said: {reason}" : " FFmpeg printed no error."));
+        if (_quickExits > MaxQuickExits)
+        {
+            // It dies again and again right after it starts. Stop the loop and show the real reason.
+            ClipState = CaptureState.Stopped;
+            Interlocked.Exchange(ref _restarting, 0);
+            Notice?.Invoke("Capture keeps stopping: " + (reason.Length > 0 ? Short(reason) : $"FFmpeg exits with code {exitCode} and no message.") + " Press Start to try again.");
+            StateChanged?.Invoke();
+            return;
+        }
+        Notice?.Invoke(reason.Length > 0
+            ? $"The capture stopped ({Short(reason)}). AdoClipper is restarting it now."
+            : "The capture stopped unexpectedly. AdoClipper is restarting it now.");
         _ = Task.Run(async () =>
         {
             await Task.Delay(1200);
@@ -212,9 +237,9 @@ public sealed class SessionController : IAsyncDisposable
                 var s = new FfmpegCaptureSession(spec);
                 if (s.Start(out _))
                 {
-                    s.Exited += OnClipCaptureExited;
                     _clipCapture = s;
                     Interlocked.Exchange(ref _restarting, 0);
+                    s.Exited += code => OnClipCaptureExited(s, code);
                     Notice?.Invoke("Capture is running again.");
                     StateChanged?.Invoke();
                     return;
@@ -234,7 +259,6 @@ public sealed class SessionController : IAsyncDisposable
         var c = _clipCapture; _clipCapture = null;
         if (c != null)
         {
-            c.Exited -= OnClipCaptureExited;
             await c.StopAsync();
             c.Dispose();
         }
@@ -595,7 +619,7 @@ public sealed class SessionController : IAsyncDisposable
     {
         _clipStopping = true;
         var c = _clipCapture; _clipCapture = null;
-        if (c != null) { c.Exited -= OnClipCaptureExited; await c.StopAsync(); c.Dispose(); }
+        if (c != null) { await c.StopAsync(); c.Dispose(); }
         if (_buffer != null) await _buffer.StopAsync();
         ClipState = CaptureState.PausedByDisk;
         StateChanged?.Invoke();

@@ -52,6 +52,7 @@ Last updated: 2026-12-30 (sandbox: Linux, no root, no real Windows PC).
 
 ## Bugs found by testing and fixed
 - QualityRating enum was upside-down → reordered.
+- Real Windows report (screenshot of Home): toast "The capture stopped unexpectedly. AdoClipper is restarting it now." kept coming back. The capture process ran with no redirected stderr, so the log had only the exit code and no FFmpeg message. Fix: `FfmpegCaptureSession` now reads FFmpeg's stderr, logs every line (`ffmpeg capture: ...`), keeps the last lines, and `SessionController` puts the last error into the toast and the log together with the exit code and the uptime. The restart loop now stops after 3 quick exits (under 15 s each) instead of restarting forever, and the old dead session is disposed. `StopAsync` can now use the "q" key because capture no longer passes `-nostdin`.
 - FFmpeg 9 removed `-vsync` → use `-fps_mode cfr`.
 - Crash journal missing enum converter → added.
 - Fast editor cut used `-ss/-to` before `-i`; with stream copy `-to` behaved as a duration → use `-ss X -i src -t (end-start)`; test footage now has keyframes every second (`-g 30`) so snap is ≤ 1 s.

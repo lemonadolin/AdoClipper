@@ -225,11 +225,20 @@ public static class CaptureArgs
 public sealed class FfmpegCaptureSession : IDisposable
 {
     private Process? _process;
+    private readonly Queue<string> _errors = new();
+    private readonly object _errGate = new();
     public string OutputPattern { get; }
     public string Folder { get; }
     public CaptureSpec Spec { get; }
+    public DateTime StartedUtc { get; private set; }
     public bool Running => _process != null && !_process.HasExited;
     public event Action<int>? Exited;
+
+    /// <summary>The last error lines FFmpeg printed before it stopped (empty if it printed nothing).</summary>
+    public string LastError
+    {
+        get { lock (_errGate) return string.Join(" | ", _errors.TakeLast(4)); }
+    }
 
     public FfmpegCaptureSession(CaptureSpec spec)
     {
@@ -247,12 +256,24 @@ public sealed class FfmpegCaptureSession : IDisposable
         var args = CaptureArgs.Build(Spec);
         var psi = ProcessRunner.Info(ff, args, redirect: false);
         psi.RedirectStandardInput = true;
+        psi.RedirectStandardError = true;
         try
         {
             _process = Process.Start(psi);
             if (_process == null) { error = "Could not start FFmpeg."; return false; }
             ProcessRunner.LowerPriority(_process);
+            StartedUtc = DateTime.UtcNow;
+            lock (_errGate) _errors.Clear();
             var p = _process;
+            // Keep FFmpeg's error output: when the capture stops, these lines say why.
+            p.ErrorDataReceived += (_, e) =>
+            {
+                if (string.IsNullOrWhiteSpace(e.Data)) return;
+                var line = e.Data.Trim();
+                lock (_errGate) { _errors.Enqueue(line); while (_errors.Count > 12) _errors.Dequeue(); }
+                Log.Warn($"ffmpeg capture: {line}");
+            };
+            p.BeginErrorReadLine();
             p.EnableRaisingEvents = true;
             p.Exited += (_, _) => { try { Exited?.Invoke(p.ExitCode); } catch (Exception ex) { Log.Warn($"Capture exit handler failed: {ex.Message}"); } };
             return true;

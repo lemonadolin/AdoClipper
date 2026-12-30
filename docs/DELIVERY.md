@@ -28,7 +28,7 @@ Checked on 2026-12-30. Workspace total: **84 MB** during the build (one combined
 
 | File | Size (bytes) | What it is |
 |---|---:|---|
-| `AdoClipper-Complete-Windows-x64.zip` | 123,870,148 | **Single combined app ZIP (118.1 MiB).** `AdoClipper.exe` (47,634,288 bytes, self-contained win-x64, .NET 10, Avalonia 11.3.9, no .NET install needed), `ffmpeg/` (FFmpeg 9.1 essentials from gyan.dev: `ffmpeg.exe`, `ffprobe.exe`, licence, readme), `README.txt`, `README.md`, `docs/`, `screenshots/`, `src/`, `tests/`, `assets/`. Also uploaded as a GitHub Release asset. |
+| `AdoClipper-Complete-Windows-x64.zip` | 123,872,702 | **Single combined app ZIP (118.1 MiB).** `AdoClipper.exe` (47,635,209 bytes, self-contained win-x64, .NET 10, Avalonia 11.3.9, no .NET install needed), `ffmpeg/` (FFmpeg 9.1 essentials from gyan.dev: `ffmpeg.exe`, `ffprobe.exe`, licence, readme), `README.txt`, `README.md`, `docs/`, `screenshots/`, `src/`, `tests/`, `assets/`. Also uploaded as a GitHub Release asset. |
 | `AdoClipper-Source.zip` | 394,909 | Source-only ZIP from the first delivery (same source, older docs layout). Superseded by the repository and the combined ZIP. |
 
 The workspace limit was lifted, so the app ships as **one ZIP**. The three split parts and `REJOIN.txt` were removed. The ZIP opens as a normal zip; no joining needed.

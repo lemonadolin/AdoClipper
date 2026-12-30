@@ -5,6 +5,8 @@ Date: 2026-12-30. Environment: Linux sandbox (no root), .NET SDK 10.0.405, Wine 
 ## 1. Verified in sandbox
 
 ### Automated tests (xUnit, `tests/AdoClipper.Tests`, final run)
+Re-run after the capture diagnostics change (2026-12-30, later in the day): **71 tests: 70 passed, 0 failed, 1 skipped** — same result, no new failures.
+
 **71 tests: 70 passed, 0 failed, 1 skipped.** The skipped one is the full 20-combination size matrix (needs `ADO_FULL_MATRIX=1`, not run). Run takes about 4–5 minutes; FFmpeg is real, capture is the synthetic test source.
 
 Covered and passing:
